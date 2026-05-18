@@ -1,0 +1,24 @@
+{
+ "autoname": "STK-.YYYY.-.####",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "entry_type", "fieldtype": "Select", "in_list_view": 1, "label": "Entry Type", "options": "Receipt\nIssue\nAdjustment", "reqd": 1},
+  {"fieldname": "item", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Nexa Item", "reqd": 1},
+  {"fieldname": "warehouse", "fieldtype": "Link", "in_list_view": 1, "label": "Warehouse", "options": "Nexa Warehouse"},
+  {"fieldname": "date", "fieldtype": "Date", "label": "Date", "reqd": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "quantity", "fieldtype": "Float", "label": "Quantity", "reqd": 1},
+  {"fieldname": "rate", "fieldtype": "Currency", "label": "Rate per Unit"},
+  {"fieldname": "total_value", "fieldtype": "Currency", "label": "Total Value", "read_only": 1},
+  {"fieldname": "notes", "fieldtype": "Text", "label": "Notes"}
+ ],
+ "is_submittable": 1,
+ "module": "Nexa Inventory",
+ "name": "Nexa Stock Entry",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "submit": 1, "write": 1}
+ ],
+ "track_changes": 1
+}

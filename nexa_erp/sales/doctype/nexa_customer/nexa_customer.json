@@ -1,0 +1,26 @@
+{
+ "autoname": "CUST-.####",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "customer_name", "fieldtype": "Data", "in_list_view": 1, "label": "Customer Name", "reqd": 1},
+  {"fieldname": "customer_type", "fieldtype": "Select", "in_list_view": 1, "label": "Type", "options": "Individual\nCompany"},
+  {"fieldname": "email", "fieldtype": "Data", "label": "Email", "options": "Email"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "phone", "fieldtype": "Data", "label": "Phone"},
+  {"fieldname": "city", "fieldtype": "Data", "label": "City"},
+  {"fieldname": "address", "fieldtype": "Text", "label": "Address"},
+  {"fieldname": "section_break_finance", "fieldtype": "Section Break", "label": "Finance"},
+  {"fieldname": "credit_limit", "fieldtype": "Currency", "label": "Credit Limit", "default": "0"},
+  {"fieldname": "outstanding_amount", "fieldtype": "Currency", "label": "Outstanding Amount", "read_only": 1, "default": "0"}
+ ],
+ "module": "Nexa Sales",
+ "name": "Nexa Customer",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"read": 1, "role": "Employee"}
+ ],
+ "search_fields": "customer_name,email,phone",
+ "track_changes": 1
+}

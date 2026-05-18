@@ -1,0 +1,23 @@
+{
+ "autoname": "PO-.YYYY.-.####",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "supplier", "fieldtype": "Link", "in_list_view": 1, "label": "Supplier", "options": "Nexa Supplier", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Draft\nSent\nReceived\nCancelled", "default": "Draft"},
+  {"fieldname": "order_date", "fieldtype": "Date", "label": "Order Date", "reqd": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "expected_delivery", "fieldtype": "Date", "label": "Expected Delivery"},
+  {"fieldname": "section_break_items", "fieldtype": "Section Break", "label": "Items"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Nexa Purchase Order Item"},
+  {"fieldname": "total_amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Total Amount", "read_only": 1},
+  {"fieldname": "notes", "fieldtype": "Text", "label": "Notes"}
+ ],
+ "module": "Nexa Purchase",
+ "name": "Nexa Purchase Order",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "track_changes": 1
+}

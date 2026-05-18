@@ -1,0 +1,15 @@
+{
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "fields": [
+  {"fieldname": "item", "fieldtype": "Link", "in_list_view": 1, "label": "Item", "options": "Nexa Item", "reqd": 1},
+  {"fieldname": "item_name", "fieldtype": "Data", "fetch_from": "item.item_name", "in_list_view": 1, "label": "Item Name", "read_only": 1},
+  {"fieldname": "quantity", "fieldtype": "Float", "in_list_view": 1, "label": "Qty", "reqd": 1, "default": "1"},
+  {"fieldname": "rate", "fieldtype": "Currency", "in_list_view": 1, "label": "Rate", "reqd": 1},
+  {"fieldname": "amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Amount", "read_only": 1}
+ ],
+ "module": "Nexa Purchase",
+ "name": "Nexa Purchase Order Item",
+ "permissions": []
+}

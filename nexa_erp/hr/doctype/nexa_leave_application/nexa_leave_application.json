@@ -1,0 +1,28 @@
+{
+ "actions": [],
+ "autoname": "LVE-.YYYY.-.####",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "employee", "fieldtype": "Link", "in_list_view": 1, "label": "Employee", "options": "Nexa Employee", "reqd": 1},
+  {"fieldname": "leave_type", "fieldtype": "Select", "in_list_view": 1, "label": "Leave Type", "options": "Casual\nSick\nAnnual\nMaternity\nPaternity\nUnpaid", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Pending\nApproved\nRejected", "default": "Pending"},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "from_date", "fieldtype": "Date", "label": "From Date", "reqd": 1},
+  {"fieldname": "to_date", "fieldtype": "Date", "label": "To Date", "reqd": 1},
+  {"fieldname": "total_days", "fieldtype": "Int", "label": "Total Days", "read_only": 1},
+  {"fieldname": "reason", "fieldtype": "Text", "label": "Reason"}
+ ],
+ "is_submittable": 0,
+ "module": "Nexa HR",
+ "name": "Nexa Leave Application",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "read": 1, "role": "Employee"}
+ ],
+ "sort_field": "from_date",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,55 @@
+/* NexaERP Custom Brand Theme */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --sidebar-bg: #1e293b;
+  --sidebar-hover: #334155;
+  --sidebar-text: #f1f5f9;
+  --sidebar-active: #2563eb;
+  --topbar-bg: #ffffff;
+  --accent: #0ea5e9;
+}
+
+/* Sidebar */
+.layout-side-section {
+  background-color: var(--sidebar-bg) !important;
+}
+.sidebar-item a, .sidebar-item span {
+  color: var(--sidebar-text) !important;
+}
+.sidebar-item:hover {
+  background: var(--sidebar-hover) !important;
+}
+.sidebar-item.selected {
+  background: var(--sidebar-active) !important;
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark) !important;
+}
+
+/* Top bar */
+.navbar {
+  background-color: var(--topbar-bg) !important;
+  border-bottom: 2px solid var(--primary) !important;
+}
+
+/* App name branding */
+.app-name::after {
+  content: "NexaERP";
+}
+
+/* Form section headers */
+.section-head {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Tags and badges */
+.indicator-pill.blue { background: var(--primary-light); color: var(--primary); }

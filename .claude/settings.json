@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose*)",
+      "Bash(docker exec*)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git log*)",
+      "Bash(git push*)",
+      "Bash(yarn*)",
+      "Bash(npx*)",
+      "Bash(node*)",
+      "Bash(mkdir*)",
+      "Bash(ls*)",
+      "Bash(cat*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(sudo *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"${CLAUDE_TOOL_INPUT_FILE_PATH:-}\"; if [[ \"$FILE\" == *doctype*.json ]]; then echo \"⚠️  DocType JSON changed → run /migrate or: bench --site development.localhost migrate\"; fi'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'echo \"═══════════════════════════════\"; echo \" NexaERP Dev Session\"; echo \"═══════════════════════════════\"; COMPOSE=/home/finstein-emp/Documents/erp-project/frappe_docker/.devcontainer/docker-compose.yml; if [ -f \"$COMPOSE\" ]; then docker compose -f $COMPOSE ps --format \"table {{.Name}}\\t{{.Status}}\" 2>/dev/null || echo \"Docker not running → run: docker compose -f frappe_docker/.devcontainer/docker-compose.yml up -d\"; else echo \"frappe_docker not set up yet\"; fi'",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "FRAPPE_SITE": "development.localhost",
+    "COMPOSE_FILE": "/home/finstein-emp/Documents/erp-project/frappe_docker/.devcontainer/docker-compose.yml",
+    "BENCH_PATH": "/workspace/development/frappe-bench",
+    "APP_NAME": "nexa_erp"
+  }
+}

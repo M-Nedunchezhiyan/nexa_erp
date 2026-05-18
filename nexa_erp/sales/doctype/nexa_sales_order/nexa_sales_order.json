@@ -1,0 +1,29 @@
+{
+ "autoname": "SO-.YYYY.-.####",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "customer", "fieldtype": "Link", "in_list_view": 1, "label": "Customer", "options": "Nexa Customer", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Draft\nConfirmed\nDelivered\nCancelled", "default": "Draft"},
+  {"fieldname": "order_date", "fieldtype": "Date", "label": "Order Date", "reqd": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "delivery_date", "fieldtype": "Date", "label": "Expected Delivery"},
+  {"fieldname": "section_break_items", "fieldtype": "Section Break", "label": "Items"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Nexa Sales Order Item"},
+  {"fieldname": "section_break_totals", "fieldtype": "Section Break", "label": "Totals"},
+  {"fieldname": "subtotal", "fieldtype": "Currency", "label": "Subtotal", "read_only": 1},
+  {"fieldname": "tax_percent", "fieldtype": "Float", "label": "Tax %", "default": "18"},
+  {"fieldname": "tax_amount", "fieldtype": "Currency", "label": "Tax Amount", "read_only": 1},
+  {"fieldname": "total_amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Total Amount", "read_only": 1},
+  {"fieldname": "notes", "fieldtype": "Text", "label": "Notes"}
+ ],
+ "module": "Nexa Sales",
+ "name": "Nexa Sales Order",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "read": 1, "role": "Employee"}
+ ],
+ "search_fields": "customer",
+ "track_changes": 1
+}

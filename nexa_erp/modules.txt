@@ -1,0 +1,5 @@
+Nexa HR
+Nexa Inventory
+Nexa Sales
+Nexa Finance
+Nexa Purchase

@@ -1,0 +1,18 @@
+{
+ "autoname": "field:warehouse_name",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "warehouse_name", "fieldtype": "Data", "in_list_view": 1, "label": "Warehouse Name", "reqd": 1, "unique": 1},
+  {"fieldname": "warehouse_type", "fieldtype": "Select", "in_list_view": 1, "label": "Type", "options": "Finished Goods\nRaw Material\nScrap\nGeneral"},
+  {"fieldname": "location", "fieldtype": "Data", "label": "Location"},
+  {"fieldname": "capacity", "fieldtype": "Float", "label": "Capacity (sqft)"}
+ ],
+ "module": "Nexa Inventory",
+ "name": "Nexa Warehouse",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "track_changes": 1
+}

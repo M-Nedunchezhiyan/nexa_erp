@@ -1,0 +1,25 @@
+{
+ "autoname": "EXP-.YYYY.-.####",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "title", "fieldtype": "Data", "in_list_view": 1, "label": "Title", "reqd": 1},
+  {"fieldname": "category", "fieldtype": "Link", "in_list_view": 1, "label": "Category", "options": "Nexa Expense Category"},
+  {"fieldname": "amount", "fieldtype": "Currency", "in_list_view": 1, "label": "Amount", "reqd": 1},
+  {"fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "label": "Status", "options": "Pending\nApproved\nRejected", "default": "Pending"},
+  {"fieldname": "expense_date", "fieldtype": "Date", "label": "Expense Date", "reqd": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "paid_by", "fieldtype": "Link", "label": "Paid By", "options": "Nexa Employee"},
+  {"fieldname": "payment_mode", "fieldtype": "Select", "label": "Payment Mode", "options": "Cash\nBank Transfer\nCredit Card\nUPI"},
+  {"fieldname": "receipt", "fieldtype": "Attach", "label": "Receipt"},
+  {"fieldname": "description", "fieldtype": "Text", "label": "Description"}
+ ],
+ "module": "Nexa Finance",
+ "name": "Nexa Expense Entry",
+ "naming_rule": "Expression",
+ "permissions": [
+  {"create": 1, "delete": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1},
+  {"create": 1, "read": 1, "role": "Employee"}
+ ],
+ "track_changes": 1
+}
